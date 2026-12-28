@@ -53,7 +53,24 @@ def _format_docs(docs, budget:int):
     # 返回
     return "\n\n".join(lines), budget-used
 
-
+# 格式化RRF融合后的切片数据
+def _format_docs2(docs, budget:int):
+    # 目前已经有多长了
+    used = 0
+    # 行列表
+    lines = []
+    # 遍历
+    for doc in docs:
+        # 提取评分和内容
+        doc_str = doc.get('content', "")
+        # 判断长度
+        if used + len(doc_str) > budget:
+            break
+        # 否则
+        used += len(doc_str)
+        lines.append(doc_str)
+    # 返回
+    return "\n\n".join(lines), budget-used
 
 
 # 格式化历史记录
@@ -84,7 +101,7 @@ def _format_history(history, budget:int):
 # 构建提示词
 def _build_prompt(rewritten_query, history, docs):
     # 格式化列表数据，控制最终文本大小
-    context_str = _format_docs(docs, 3000)
+    context_str = _format_docs2(docs, 3000)
     history_str = _format_history(history, 2000)
     # 生成
     prompt = ANSWER_PROMPT.format(

@@ -15,7 +15,7 @@ client = AsyncOpenAI(
     base_url=os.getenv("DASHSCOPE_BASE_URL")
 )
 llm = llm_factory("qwen3.8-flash", client=client)
-embeddings = embedding_factory("openai", model="text-embedding-3-small", client=client)
+embeddings= embedding_factory("huggingface", model="./model/bge-m3", client=client)
 # Create metric
 #scorer = ContextRelevance(llm=llm)
 #scorer = AnswerRelevancy(llm=llm, embeddings=embeddings)

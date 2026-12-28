@@ -20,6 +20,7 @@ client = AsyncOpenAI(
     base_url=os.getenv("DASHSCOPE_BASE_URL")
 )
 llm = llm_factory("qwen3.8-flash", client=client)
+
 #这里使用的embedding模型要和构建RAG使用的embedding模型一致
 embeddings= embedding_factory("huggingface", model="./model/bge-m3", client=client)
 #获取每个块中的content内容
@@ -47,8 +48,8 @@ def run_rag(question, session_id):
 
         # 2、混合检索
         # -向量检索，提供重写问题
-        #result = shearch_embedding.process(rq) #直接根据问题进行混合检索
-        result = shearch_embedding_hyde.process(rq) #混合检索+HYDE
+        result = shearch_embedding.process(rq) #直接根据问题进行混合检索
+        #result = shearch_embedding_hyde.process(rq) #混合检索+HYDE
 
         # -提取结果
         docs = result.get("embedding_chunks", [])

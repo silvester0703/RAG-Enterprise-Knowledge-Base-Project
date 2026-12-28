@@ -1,6 +1,8 @@
 # 【执行混合检索】
 import os, logging
 from dotenv import load_dotenv
+from sympy.polys.polyconfig import query
+
 from utils.bge_m3_util import generate_hybrid_embeddings
 from utils.milvus_util import get_milvus_client, create_hybrid_search_request, execute_hybrid_search_request
 from utils.logging_util import setup_logging
@@ -50,3 +52,7 @@ def process(query:str, file_titles:list[str]=None):
     # 5、返回
     chunks = results[0] if results else []
     return { "embedding_chunks": chunks }
+
+if __name__ == "__main__":
+    query = "中国科学院国家天文台是什么类型的单位？"
+    res = process(query, file_titles=["aa.pdf"])
